@@ -7,7 +7,7 @@ description: "Review Qt5 QML code for correctness and best practices"
 
 **Imports**: Version numbers required on every module import
 (`import QtQuick 2.15`). Sort: Qt modules, third-party, local, QML
-folders. `QtGraphicalEffects 1.15` is the correct effects module.
+folders. `QtGraphicalEffects 1.15` is the Qt 5 effects module, but only with hardware OpenGL/EGLFS; on LinuxFB/software renderer effects do not render — use flat fills/borders/bitmaps.
 
 **Bindings**: Use typed properties not `property var`. Imperative `=`
 destroys bindings. Watch for multi-cycle binding loops.

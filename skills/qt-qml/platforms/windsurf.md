@@ -35,4 +35,9 @@ or large files. Check Image.status.
 **Pitfalls**: `parent` in delegates is the internal container, not
 ListView -- use ListView.view. Dynamic scope is fragile -- use
 explicit id refs. Timer.running defaults to false. Connections
-targets one object -- use multiple blocks for multiple sources.
+targets one object -- use multiple blocks for multiple sources,
+always with explicit target and `function onFoo() {}` handlers
+(old `onFoo: {}` inside Connections is deprecated since Qt 5.15;
+never mix both forms). QtGraphicalEffects/ShaderEffect only with
+confirmed hardware OpenGL/EGLFS; on LinuxFB/software renderer
+they do not render -- use flat fills, 1px borders, bitmaps.

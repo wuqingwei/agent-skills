@@ -510,10 +510,13 @@ RE_IMPORT_LINE = re.compile(r'^\s*import\s+(.+)')
 # (MultiEffect, Qt 6.5+) and the whole `Qt5Compat.*` namespace do not
 # exist in Qt 5. The Qt 5 equivalents are the `QtGraphicalEffects`
 # module (DropShadow, GaussianBlur, Desaturate, ...) and plain
-# QtQuick primitives. Both the import line and any `MultiEffect` use
-# are flagged. (Upstream's IMP-7 flagged the *reverse* -- QtGraphicalEffects
-# in a Qt 6 project -- and was removed with the port; this is the
-# Qt 5-side counterpart.)
+# QtQuick primitives. GraphicalEffects are ShaderEffect-based and
+# are not rendered by the software renderer, so the suggestion is
+# conditional on hardware OpenGL/EGLFS; LinuxFB/software targets
+# must use plain primitives. Both the import line and any
+# `MultiEffect` use are flagged. (Upstream's IMP-7 flagged the
+# *reverse* -- QtGraphicalEffects in a Qt 6 project -- and was
+# removed with the port; this is the Qt 5-side counterpart.)
 RE_IMP_QT6_EFFECTS = re.compile(
     r'^\s*import\s+(QtQuick\.Effects|Qt5Compat\.[\w.]*)\b'
 )
@@ -797,11 +800,14 @@ RULES_SIMPLE: "List[Rule]" = [
     Rule("IMP-5", RE_IMP_QT_INCLUDE,
          "Qt.include() is deprecated -- use ES module imports or explicit QML imports"),
     Rule("IMP-7", RE_IMP_QT6_EFFECTS,
-         "Qt 6-only effects/compat module import -- use "
-         "QtGraphicalEffects 1.15 in Qt 5"),
+         "Qt 6-only effects/compat module import -- in Qt 5 use "
+         "QtGraphicalEffects 1.15 only with hardware OpenGL/EGLFS; "
+         "on LinuxFB/software renderer use plain QtQuick primitives"),
     Rule("IMP-7", RE_IMP_MULTI_EFFECT,
-         "MultiEffect is Qt 6.5+ (QtQuick.Effects) -- use "
-         "QtGraphicalEffects (DropShadow, GaussianBlur, ...) in Qt 5"),
+         "MultiEffect is Qt 6.5+ (QtQuick.Effects) -- in Qt 5 use "
+         "QtGraphicalEffects (DropShadow, GaussianBlur, ...) only "
+         "with hardware OpenGL/EGLFS; on LinuxFB/software renderer "
+         "use plain QtQuick primitives"),
 
     # --- BND ---
     Rule("BND-1", RE_BND_PROP_VAR,

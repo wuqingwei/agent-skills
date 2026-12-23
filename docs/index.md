@@ -83,6 +83,13 @@ Packaging conventions and the cross-platform story for
 publishing a new skill in this repo.
 </a>
 
+<a class="qt-card" href="mcp/">
+<strong>Qt Documentation MCP</strong>
+The hosted Qt documentation server, bundled again now that it
+serves Qt 5.15 — with every lookup pinned to 5.15 so Qt 6 docs
+never leak into Qt 5 work.
+</a>
+
 </div>
 
 !!! warning "AI output requires review"

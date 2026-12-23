@@ -4,6 +4,21 @@ The [skills overview](index.md) lists what each skill does. This
 page lists what each skill needs on your machine, and which AI
 tools can run it in full.
 
+## Target Qt version
+
+**Minimum supported target: Qt 5.15.** QML generation defaults
+assume the Qt 5.15 API surface; Qt 5.12–5.14 are not supported
+targets without project-specific overrides (import versions,
+`required property`, inline components, `ListView.reuseItems`,
+`Connections` function-handler syntax, version-gated C++ APIs and
+the CMake minimum version). Bundled examples and assets remain
+Qt 5.15.
+
+The hosted Qt Documentation MCP is optional but recommended for
+API lookups; see [Qt Documentation MCP](../mcp/index.md). It
+needs outbound HTTPS, or use the offline alternative described
+there.
+
 ## Requirements
 
 | Skill | Requirements |

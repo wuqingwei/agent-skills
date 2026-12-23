@@ -8,7 +8,7 @@ compatibility: >-
 disable-model-invocation: false
 metadata:
   author: qt5skills
-  version: "1.1"
+  version: "1.2"
   qt-version: "5.15"
   category: conceptual
   changelog: "Initial release"
@@ -237,6 +237,12 @@ Hardware facts that drive every decision (collect these during the intake step a
 ### 4.1 Rendering without a GPU
 
 Software rasterisation means every visual effect costs CPU time.
+In Qt Quick specifically, `ShaderEffect` and the
+`QtGraphicalEffects` module (`DropShadow`, `GaussianBlur`, …) are
+not rendered at all by the software renderer — do not specify
+them for LinuxFB/software-rendered targets, or for targets whose
+GPU is unconfirmed. Degrade to flat fills, 1 px borders, and
+pre-rendered bitmaps.
 
 | Allowed | Not allowed |
 |---|---|

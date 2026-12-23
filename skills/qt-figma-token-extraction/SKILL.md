@@ -7,7 +7,7 @@ compatibility: Works with Claude Code, Codex, and GitHub Copilot.
 disable-model-invocation: false
 metadata:
   author: qt5skills
-  version: "1.0"
+  version: "1.1"
   qt-version: "5.15"
   category: process
 ---
@@ -496,7 +496,7 @@ Generate in this order: Primitives first (it has no dependencies), then Spacing 
 - Group related properties with section comments (`// ── Section name ─────`)
 - If a token is missing from the JSON, leave a `// TODO: <figmaName>` placeholder rather than guessing a value
 - **Imports:** Qt 5 requires version numbers on every module import — `import QtQuick 2.15`, and `import QtQuick.Window 2.15` when a file declares a `Window` outside `QtQuick.Controls`
-- **Effects and gradients:** Use the `QtGraphicalEffects` module (`import QtGraphicalEffects 1.15` — e.g. `GaussianBlur`, `DropShadow`, `Desaturate`). There is no `MultiEffect` / `QtQuick.Effects` in Qt 5
+- **Effects and gradients:** Use the `QtGraphicalEffects` module (`import QtGraphicalEffects 1.15` — e.g. `GaussianBlur`, `DropShadow`, `Desaturate`) only when the target is confirmed to run hardware OpenGL/EGLFS; these effects are `ShaderEffect`-based and are not rendered by the software renderer (LinuxFB/software targets need flat fills, 1 px borders, or pre-rendered bitmaps). There is no `MultiEffect` / `QtQuick.Effects` in Qt 5
 - **QML coding skill:** If the `qt-qml` skill is available, use it when generating QML files to ensure correct Qt 5 patterns are applied
 
 ---

@@ -94,7 +94,7 @@ readonly property int h1_weight: weight_semi_bold   // Font.DemiBold (63)
 
 ## Shadow / Effect Tokens
 
-Figma EFFECT tokens (drop shadows) have no direct QML equivalent. Store them as individual typed properties, then apply via `DropShadow` from `import QtGraphicalEffects 1.15`.
+Figma EFFECT tokens (drop shadows) have no direct QML equivalent. Store them as individual typed properties, then apply via `DropShadow` from `import QtGraphicalEffects 1.15` — only on targets confirmed to run hardware OpenGL/EGLFS. `DropShadow` is `ShaderEffect`-based and is not rendered by the Qt Quick software renderer; on LinuxFB/software targets, degrade to a flat fill plus 1 px border or a pre-rendered bitmap shadow.
 
 > **Qt 5 uses `QtGraphicalEffects`.** There is no `MultiEffect` / `QtQuick.Effects` and no `Qt5Compat.GraphicalEffects` in Qt 5 — `DropShadow` and friends live in `QtGraphicalEffects`. `DropShadow` takes pixel values directly (`radius`, `samples`); store Figma's pixel blur as a token and bind it as-is.
 

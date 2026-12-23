@@ -6,7 +6,7 @@ license: LicenseRef-Qt-Commercial OR BSD-3-Clause
 compatibility: Works with Claude Code, Codex, and GitHub Copilot. Requires Figma MCP and design-tokens.json from qt-figma-token-extraction.
 metadata:
   author: qt5skills
-  version: "1.0"
+  version: "1.1"
   qt-version: "5.15"
   category: process
 ---
@@ -30,6 +30,15 @@ If either is missing, stop and run the token-extraction skill first (`qt-figma-t
 > "The Figma MCP connector isn't connected yet. Connect it via your MCP configuration, then come back and we can start."
 
 Do not proceed until the connection is confirmed.
+
+**Qt documentation lookup.** When the `qt_documentation_search` /
+`qt_documentation_read` MCP tools are available and an API detail
+is uncertain (signature, property, default value, since-version),
+verify it there — always with `product="qt"` and
+`version="5.15"` for search, and `version="5.15"` for read
+(not `"5.15.0"`). Unpinned lookups default to the latest Qt 6
+documentation; treat results from any other version as
+non-authoritative for this Qt 5.15 target.
 
 ---
 

@@ -89,3 +89,5 @@ nav:
   - Home: index.md
   - Getting started: getting-started.md
   - Skills: skills/
+  - MCP Tools: mcp/index.md
+  - Porting notes: porting-notes.md

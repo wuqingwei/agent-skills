@@ -1,4 +1,4 @@
-# Qt 5 Port Handover Document
+# Qt 5 Porting Notes
 
 > This repository is the **Qt 5 adaptation** of
 > [wuqingwei/agent-skills](https://github.com/wuqingwei/agent-skills) (a mirror of The Qt
@@ -7,6 +7,12 @@
 >
 > Principles: **every skill keeps its original name**; content that does not apply to
 > Qt 5 was removed; everything else was ported to Qt 5 semantics.
+>
+> This file was originally the root-level `HANDOVER.md`; it moved
+> to `docs/porting-notes.md` on 2026-12-23 so the repository root
+> matches the upstream layout. Historical sections are kept as
+> written; later corrections are recorded in §14 and supersede
+> earlier statements where they conflict.
 
 ---
 
@@ -77,6 +83,11 @@ note this). Do **not** treat 5.15 as the floor for every feature —
 | `skills/qt-figma-component-generation/assets/qt-controls/TreeViewDelegate.qml` + `TreeViewDelegateStyle.qml` | `TreeView`/`TreeViewDelegate` belong to Qt Quick Controls **Qt 6.4+**; the Qt 5 Controls 1 TreeView is a different, deprecated API |
 | MCP Tools nav section in `mkdocs.yml` | Followed the removal of docs/mcp |
 | `docs/images/codex-mcp-setup.webp` | Orphaned screenshot of the Codex MCP setup; unreferenced after docs/mcp was removed (found in the third review pass, §14.6) |
+
+> **Update (2026-12-23, §14.8):** the hosted Qt Documentation MCP
+> now serves Qt 5.15 documentation, so `.mcp.json` and a Qt
+> 5.15-pinned `docs/mcp/` page were restored. The
+> `qml-live-preview-mcp` removal above still stands.
 
 ## 5. Per-skill change details
 
@@ -382,7 +393,9 @@ The remaining DEP rules (QScopedPointer→unique_ptr, foreach→range-for, qMin�
   removed with the port (§4), and the leftover "MCP server" wording was scrubbed
   from CONTRIBUTING.md and tools/README.md in `ba2a14d`. A Qt 5-specific MCP
   surface would have to be built and hosted before any of this content could
-  come back.
+  come back. *(Superseded 2026-12-23: the hosted server gained Qt 5.15
+  documentation, so the documentation MCP returned with 5.15-pinned
+  lookups — see §14.8. The live-preview MCP remains removed.)*
 
 ## 11. Installation quick start
 
@@ -596,3 +609,53 @@ found and fixed the following issues:
    `qt5-development-skills`, no MCP), remaining `qt-development-skills:*` names,
    rule counts (`55+`, `1-46`), `qt-qml-profiler` macOS subdir (`clang_64`) and
    `qmlcachegen`, and `CONTRIBUTING.md` MCP example.
+
+### 14.8 Fifth review follow-ups (2026-12-23)
+
+A follow-up review raised five items; items 1, 3, 4 and 5 were
+implemented, item 2 (porting upstream's `qt-widgets-to-quick`,
+added in upstream 1.9.0) was split into its own project because
+that skill is built around Qt 6.12 `QCanvasPainterItem`,
+`QML_ELEMENT` and `qt_add_qml_module` — a Qt 5 port needs a
+different target architecture (`QQuickPaintedItem` / scene-graph
+items, `qmlRegisterType`, `.qrc` resources), not find-and-replace.
+
+1. **Qt Documentation MCP restored, pinned to Qt 5.15.** The
+   hosted server (`https://qt-docs-mcp.qt.io/mcp`) now serves
+   Qt 5.15 alongside 6.8 LTS, 6.11 and 6.12, defaulting to the
+   latest release. Verified live: `product="qt"`,
+   `version="5.15"` returns the current 5.15.x documentation,
+   while `version="5.15.0"` is rejected. `.mcp.json` and the
+   Cursor `mcpServers` manifest entry were restored, a
+   Qt 5.15-pinned `docs/mcp/index.md` was added (not a wholesale
+   copy of upstream's five pages), and the main generation/review
+   skills now instruct the agent to pin every lookup to
+   `version="5.15"`. The README also documents the community
+   offline alternative (`jztan/qt4-doc-mcp-server`, local docset)
+   for intranet use. This supersedes the §4/§10 removal rationale
+   for the documentation MCP only; `qml-live-preview-mcp`
+   (Qt 6.12+) stays removed.
+2. **QtGraphicalEffects hardware red line.** IMP-7, the review
+   checklist, the linter messages, `qt-qml`, `qt-ui-design` and
+   the Figma token guidance previously recommended
+   `QtGraphicalEffects 1.15` unconditionally. Those effects are
+   `ShaderEffect`-based and are not rendered by the Qt Quick
+   software renderer, so the recommendation is now conditional
+   on confirmed hardware OpenGL/EGLFS; LinuxFB/software or
+   GPU-unconfirmed targets degrade to flat fills, 1 px borders,
+   or pre-rendered bitmaps.
+3. **Minimum target stated explicitly.** README and
+   `docs/skills/requirements.md` now state that Qt 5.15 is the
+   minimum supported target and that Qt 5.12–5.14 need
+   project-specific overrides covering import versions,
+   `required property`, inline components, `ListView.reuseItems`,
+   `Connections` function-handler syntax, `Binding.restoreMode`,
+   version-gated C++ APIs and the CMake minimum version.
+4. **Connections function syntax on the generation side.** The
+   review side already enforced SIG-2; `qt-qml` (and its Windsurf
+   variant) now also require explicit `target` plus
+   `function onFoo() {}` handlers when writing code, so generated
+   code does not trip the project's own linter.
+5. **This file moved** from root `HANDOVER.md` to
+   `docs/porting-notes.md` and joined the MkDocs navigation, so
+   the repository root matches the upstream layout.

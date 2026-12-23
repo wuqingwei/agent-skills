@@ -1,6 +1,6 @@
 {
   "name": "qt5-development-skills",
-  "description": "Agentic engineering skills for Qt software development, including Qt C++/QML code review, QML coding, and Qt C++/QML code documentation. These skills use AI and can make mistakes. Always double-check the output carefully.",
+  "description": "Agentic engineering skills for Qt 5 software development, including Qt C++/QML code review, QML coding, and Qt C++/QML code documentation. Bundles the hosted Qt Documentation MCP server; skills pin lookups to Qt 5.15. These skills use AI and can make mistakes. Always double-check the output carefully.",
   "version": "1.0.0",
   "author": {
     "name": "Qt Group"

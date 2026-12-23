@@ -14,11 +14,14 @@ removed:
 - `qt-canvas2d` — removed (the `QtCanvasPainter`/Canvas2D module
   was introduced in Qt 6.12; Qt 5 only has the legacy Qt Quick
   `Canvas` element)
-- `qt-documentation-mcp` — removed (hosted server serves Qt 6
-  documentation only)
 - `qml-live-preview-mcp` — removed (requires Qt 6.12 or later)
 
-Full change record: see **[HANDOVER.md](HANDOVER.md)** (Qt 5 port handover document).
+The hosted Qt Documentation MCP is bundled again (`.mcp.json`):
+it now serves Qt 5.15 documentation, and the skills pin every
+lookup to that version — see [Qt documentation MCP](#qt-documentation-mcp).
+
+Full change record: see **[docs/porting-notes.md](docs/porting-notes.md)**
+(Qt 5 porting notes and review history).
 
 Skills have been tested with frontier LLMs from the Claude,
 Gemini, and GPT model families.
@@ -39,6 +42,23 @@ for the full cross-platform story.
 > [Qt AI Services Terms & Conditions](https://www.qt.io/terms-conditions/ai-services-2025-06).
 > By using the skills you accept these terms & conditions and that
 > you have the right to do so on behalf of your employer.
+
+## Target Qt version
+
+> **Minimum supported target: Qt 5.15.** QML generation defaults
+> assume the Qt 5.15 API surface. Qt 5.12–5.14 are **not**
+> supported targets without project-specific overrides.
+
+Overrides for an older target must cover more than import
+versions: `required property`, inline components and
+`ListView.reuseItems` (all Qt 5.15), the `Connections`
+`function onFoo() {}` handler syntax (Qt 5.15),
+`Binding.restoreMode` (Qt 5.14), version-gated C++ APIs such as
+`QNetworkRequest::setTransferTimeout()` (Qt 5.15), and the CMake
+`find_package(Qt5 ...)` minimum version. Project instructions
+(`CLAUDE.md`, `GEMINI.md`, …) can steer generation, but the
+bundled examples and assets remain Qt 5.15 and are not a
+compatibility guarantee for older releases.
 
 ## Skills
 
@@ -68,6 +88,45 @@ for the full cross-platform story.
   Widgets patterns, UI design)
 - **Tool** — guidance on Qt CLI tools and testing solutions
 
+## Qt documentation MCP
+
+The plugin bundles the hosted Qt Documentation MCP server
+(`.mcp.json`, endpoint `https://qt-docs-mcp.qt.io/mcp`). The
+server also serves Qt 6.8 LTS, 6.11 and 6.12 documentation and
+defaults to the latest release, so the skills instruct the agent
+to pin every framework lookup to Qt 5.15:
+
+- `qt_documentation_search`: pass `product="qt"` and
+  `version="5.15"` (not `"5.15.0"` — the server rejects that
+  form; `"5.15"` resolves to the current 5.15.x documentation).
+- `qt_documentation_read`: pass `version="5.15"` as well.
+- Treat results from any other version as non-authoritative for
+  a Qt 5.15 target.
+
+For clients that do not load the plugin's `.mcp.json`, register
+the server manually (adjust the field names to your client's MCP
+configuration format):
+
+```json
+{
+  "mcpServers": {
+    "qt-docs": {
+      "type": "http",
+      "url": "https://qt-docs-mcp.qt.io/mcp"
+    }
+  }
+}
+```
+
+**Offline alternative:** for intranet/embedded environments
+without outbound HTTPS, the community
+[jztan/qt4-doc-mcp-server](https://github.com/jztan/qt4-doc-mcp-server)
+serves a locally installed Qt documentation set (Qt 4.8, Qt 5 or
+Qt 6, one at a time) over MCP. Point `QT_DOC_BASE` at your
+Qt 5.15 HTML documentation; note its helper script only
+downloads Qt 4.8.4 docs, so Qt 5 docs must be supplied locally.
+See [docs/mcp/index.md](docs/mcp/index.md) for details.
+
 ## Repository Structure
 
 ```
@@ -92,8 +151,11 @@ skills/                           # All skills live here
 agents/                           # Review subagents for the review skills
 .claude-plugin/                   # Claude Code CLI & Copilot CLI plugin config
 .cursor-plugin/                   # Cursor plugin & marketplace manifests
+.mcp.json                         # Hosted Qt Documentation MCP (pin lookups to 5.15)
 gemini-extension.json             # Gemini CLI extension manifest
 docs/                             # Source for the docs site (MkDocs)
+  mcp/                            #   Qt Documentation MCP setup and pinning rules
+  porting-notes.md                #   Qt 5 porting notes and review history
 CONTRIBUTING.md
 LICENSE
 README.md
@@ -275,8 +337,8 @@ echo '@skills/qt-qml-review/SKILL.md' >> GEMINI.md
 ### Cursor
 
 This repository is also a Cursor plugin marketplace
-(`.cursor-plugin/marketplace.json`), so the whole plugin — skills and
-review subagents — installs in one step.
+(`.cursor-plugin/marketplace.json`), so the whole plugin — skills,
+review subagents and the Qt Documentation MCP — installs in one step.
 
 **Team marketplace (Teams/Enterprise):** Dashboard → Plugins & MCPs
 → Team Marketplaces → Add Marketplace → Import from Repo, paste

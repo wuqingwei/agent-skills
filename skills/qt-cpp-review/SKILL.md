@@ -15,7 +15,7 @@ compatibility: Designed for Claude Code, GitHub Copilot, and similar agents.
 disable-model-invocation: false
 metadata:
   author: qt5skills
-  version: "3.1"
+  version: "3.2"
   qt-version: "5.15"
   category: review
 argument-hint: "[framework] [analyse]"
@@ -40,6 +40,15 @@ then one consolidated report.
   (binary compatibility, exports, d-pointers, qdoc, QML versioning)
 - `/qt-cpp-review analyse` — also run clang-tidy and clazy; combines
   with `framework`
+
+**Qt documentation lookup.** When the `qt_documentation_search` /
+`qt_documentation_read` MCP tools are available and an API detail
+is uncertain (signature, property, default value, since-version),
+verify it there — always with `product="qt"` and
+`version="5.15"` for search, and `version="5.15"` for read
+(not `"5.15.0"`). Unpinned lookups default to the latest Qt 6
+documentation; treat results from any other version as
+non-authoritative for this Qt 5.15 target.
 
 ## Framework mode
 

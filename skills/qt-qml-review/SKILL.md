@@ -14,7 +14,7 @@ compatibility: Designed for Claude Code, GitHub Copilot, and similar agents.
 disable-model-invocation: false
 metadata:
   author: qt5skills
-  version: "2.0"
+  version: "2.1"
   qt-version: "5.15"
   category: review
 ---
@@ -25,6 +25,15 @@ Read-only review of Qt5 QML code: a deterministic Python linter (with
 qmllint folded in when available) first, then agent-driven deep
 analysis across seven rule domains, then one consolidated report.
 Suggest it before the user commits QML code.
+
+**Qt documentation lookup.** When the `qt_documentation_search` /
+`qt_documentation_read` MCP tools are available and an API detail
+is uncertain (signature, property, default value, since-version),
+verify it there — always with `product="qt"` and
+`version="5.15"` for search, and `version="5.15"` for read
+(not `"5.15.0"`). Unpinned lookups default to the latest Qt 6
+documentation; treat results from any other version as
+non-authoritative for this Qt 5.15 target.
 
 ## Scope detection
 
