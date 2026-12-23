@@ -11,7 +11,7 @@ metadata:
   version: "1.2"
   qt-version: "5.15"
   category: conceptual
-  changelog: "Initial release"
+  changelog: "1.2: no-GPU guidance names ShaderEffect/QtGraphicalEffects as not rendered by the software renderer"
 ---
 # Qt UI Design
 Before producing UI output, confirm you know: target platform, screen geometry, design system, content priority, viewing distance, locale, and input methods. Run the seven items below as a check against the conversation and the project state; ask only the items that are genuinely missing. When the user cannot answer an item, choose a sensible Qt default and name it in your response so the user can correct it.

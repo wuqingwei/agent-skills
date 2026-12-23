@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "qt5-development-skills",
-      "description": "This plug-in contains agentic engineering skills for Qt 5 software development, such as Qt C++/QML code review, QML coding, or Qt C++/QML code documentation skills. The skills have been tested with frontier LLMs from the Claude, Gemini, and GPT LLM families. These agentic development skills use AI and can make mistakes. Always double-check the output carefully.",
+      "description": "This plug-in contains agentic engineering skills for Qt 5 software development, such as Qt C++/QML code review, QML coding, or Qt C++/QML code documentation skills. It bundles the hosted Qt Documentation MCP server, with skill lookups pinned to Qt 5.15. The skills have been tested with frontier LLMs from the Claude, Gemini, and GPT LLM families. These agentic development skills use AI and can make mistakes. Always double-check the output carefully.",
       "source": "./",
       "version": "1.0.0",
       "author": {
@@ -21,7 +21,7 @@
       "license": "BSD-3-Clause",
       "repository": "https://github.com/wuqingwei/agent-skills",
       "category": "development",
-      "keywords": ["qt", "qt5", "code-review", "qml", "qt-quick", "development", "documentation"]
+      "keywords": ["qt", "qt5", "code-review", "qml", "qt-quick", "development", "mcp", "documentation"]
     }
   ]
 }

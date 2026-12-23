@@ -10,8 +10,9 @@ tools can run it in full.
 assume the Qt 5.15 API surface; Qt 5.12–5.14 are not supported
 targets without project-specific overrides (import versions,
 `required property`, inline components, `ListView.reuseItems`,
-`Connections` function-handler syntax, version-gated C++ APIs and
-the CMake minimum version). Bundled examples and assets remain
+`Connections` function-handler syntax, `Binding.restoreMode`
+(Qt 5.14), version-gated C++ APIs and the CMake minimum
+version). Bundled examples and assets remain
 Qt 5.15.
 
 The hosted Qt Documentation MCP is optional but recommended for

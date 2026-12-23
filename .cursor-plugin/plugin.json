@@ -16,6 +16,7 @@
     "qml",
     "qt-quick",
     "development",
+    "mcp",
     "documentation"
   ],
   "agents": [
